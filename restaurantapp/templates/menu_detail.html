@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Zwe Htet Restaurant{% endblock  %}
+{% block contents %}
+
+
+<div class="card mb-3">
+  <img class="card-img-top"  src="{{ item.photo.url }}"  alt="Card image cap">
+  <div class="card-body">
+    <h5 class="card-title">{{ item.title }}</h5>
+    <p class="card-text">{{ item.message }}</p>  
+    <p class="card-text"> <strong>Price:</strong> {{ item.price }} 円</p>      
+    <p class="card-text"><small class="text-muted">Last updated {{ item.created_at }} mins ago</small></p>
+     <a href="{% url 'restaurantapp:photo_list' %}" type="button" class="btn btn-primary">← Back to list</a>
+  </div>
+</div>
+
+{% endblock  %}

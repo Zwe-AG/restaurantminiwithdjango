@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Zwe Htet Restaurant{% endblock  %}
+{% block contents %}
+
+    <!-- Menu Start -->
+    <div class="container-fluid menu py-5 px-0">
+        <div class="mb-5 text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px; margin: auto;">
+            <h5 class="section-title">メニュー</h5>
+            <h1 class="display-3 mb-0">食事以上のものを手作り</h1>
+        </div>
+        <div class="tab-class text-center">
+
+
+<hr>
+
+<!-- 🔍 Title 検索フォーム -->
+<form method="get" style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 20px; padding: 5px 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width:300px;">
+    <input type="text" name="title" placeholder="Search title" value="{{ keyword|default:'' }}" style="border: none; outline: none; flex-grow: 1; padding: 5px; font-size: 16px; background: transparent;">
+    <button type="submit" style="background: none; border: none; cursor: pointer; padding: 5px; font-size: 18px; color: #555;">🔍</button>
+</form>
+
+<hr>
+
+
+
+
+            <div class="row" style="margin:100px">
+                   {% for item in items %}
+                    <div class="col-sm-4" style="margin-top:100px">
+                                <div class="card" style="width: 18rem;">
+                                <img class="card-img-top" src="{{ item.photo.url }}" alt="Card image cap">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ item.title }}</h5>
+                                    <p class="card-text">{{ item.price }}</p>
+                                    <a href="{% url 'restaurantapp:photo_detail' item.pk %}" class="btn btn-primary">Detail</a>
+                                </div>
+                            </div>
+                    </div>
+                        
+                        {% empty %}
+                            <p class="text-danger">No items found.</p>
+                        {% endfor %}
+                        
+                        </div>
+                    </div>
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+    <!-- Menu End -->
+
+{% endblock  %}
+
+
